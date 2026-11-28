@@ -104,7 +104,7 @@ To recover manually, run ***ansible-playbook recovery.yml*** from ***ansible/***
 
 ## Teardown
 
-***tests/cleanup.sh*** destroys the Azure resources with Terraform and is run from Azure Cloud Shell. It confirms the Azure subscription, checks that the Terraform state holds exactly the ten expected resources, and builds a destroy plan that must delete only those resources, including the project resource group. Afterward, it confirms that the state is empty, the project group is gone and the remote state backend group is retained, and it saves a timestamped log to ***docs/evidence/***.
+***scripts/cleanup.sh*** destroys the Azure resources with Terraform and is run from Azure Cloud Shell. It confirms the Azure subscription, checks that the Terraform state holds exactly the ten expected resources, and builds a destroy plan that must delete only those resources, including the project resource group. Afterward, it confirms that the state is empty, the project group is gone and the remote state backend group is retained, and it saves a timestamped log to ***docs/evidence/***.
 
 Teardown is irreversible, so it should be run only after testing has been conducted and all evidence has been collected.
 
