@@ -65,7 +65,7 @@ The Grafana dashboard,contains three panels, which are described below:
 
 ## Accessing Grafana and Prometheus
 
-Grafana and Prometheus listen only on the monitor VM, so they are reached through two chained SSH tunnels. The RHEL control node (***192.168.1.102***), reachable over Tailscale, carries the first tunnel, and the second runs on the user's own computer.
+Grafana and Prometheus listen only on the monitor VM, so they are reached through two chained SSH tunnels. The RHEL control node (***192.168.1.102***), reachable over Tailscale or RLES, carries the first tunnel, and the second runs on the user's own computer.
 
 The first tunnel is started on the control node as the ***ansible*** user, which holds the Azure key and the ***g3-monitor*** alias, and it must be left running:
 
