@@ -102,6 +102,21 @@ Timings are measured by polling every 5 seconds and are therefore accurate to wi
 
 To recover manually, run ***ansible-playbook recovery.yml*** from ***ansible/***, or run ***ssh g3-client 'sudo systemctl start prometheus-node-exporter'***.
 
+## Teardown
+
+***tests/cleanup.sh*** destroys the Azure resources with Terraform and is run from Azure Cloud Shell. It confirms the Azure subscription, checks that the Terraform state holds exactly the ten expected resources, and builds a destroy plan that must delete only those resources, including the project resource group. Afterward, it confirms that the state is empty, the project group is gone and the remote state backend group is retained, and it saves a timestamped log to ***docs/evidence/***.
+
+Teardown is irreversible, so it should be run only after testing has been conducted and all evidence has been collected.
+
+```bash
+./cleanup.sh --check      # validates the destroy plan, deletes nothing
+./cleanup.sh --execute    # asks for the resource group name, then destroys
+```
+
+Check mode is the default. In execute mode, the operator must type the resource group name to approve the saved plan, and the approved ***terraform.tfvars*** inputs must be present in ***terraform/***.
+
+To destroy manually, run ***terraform destroy*** from ***terraform/*** in the Azure Cloud Shell, which skips the script's safety checks.
+
 ## Cost estimates
  
 The platform was deployed in Denmark East using ***Standard_B2s*** (monitor) and ***Standard_B1ms*** (client), but Azure does not publish a public price for these sizes in that region. The estimates below start from the published East US pay-as-you-go Linux rates and apply a 19.8% markup, which is the average difference observed between the Denmark and East US prices of the B-series sizes compared. Costs are shown per hour, with a total for the 80 powered-on hours planned for each VM.
