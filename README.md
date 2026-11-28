@@ -63,6 +63,25 @@ The Grafana dashboard,contains three panels, which are described below:
 | ***tests/incident_test_selftest.sh*** | Self-test for the incident script, no lab access needed |
 | ***docs/evidence/*** | Logs and screenshots from deployment and testing |
 
+## Accessing Grafana and Prometheus
+
+Grafana and Prometheus listen only on the monitor VM, so they are reached through two chained SSH tunnels. The RHEL control node (***192.168.1.102***), reachable over Tailscale, carries the first tunnel, and the second runs on the user's own computer.
+
+The first tunnel is started on the control node as the ***ansible*** user, which holds the Azure key and the ***g3-monitor*** alias, and it must be left running:
+
+```bash
+ssh -N -o ExitOnForwardFailure=yes \
+  -L 127.0.0.1:3000:127.0.0.1:3000 \
+  -L 127.0.0.1:9090:127.0.0.1:9090 g3-monitor
+```
+
+The second tunnel runs in a separate PowerShell or terminal window on the user's computer, using the ***student*** account on the control node. No output is expected after the password is entered, and the window must stay open for as long as access is needed:
+
+```bash
+ssh -N -o ExitOnForwardFailure=yes -L 3000:127.0.0.1:3000 -L 9090:127.0.0.1:9090 student@192.168.1.102
+```
+Grafana is then available at <u>http://localhost:3000/<u> and Prometheus at <u>http://localhost:9090/classic/graph<u>.
+
 ## Deploying and operating
 
 The following commands are run on the RHEL control node from the ***ansible/*** directory:
