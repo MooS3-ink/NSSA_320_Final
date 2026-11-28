@@ -1,0 +1,1 @@
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"up","instance":"g3-client","job":"node"},"value":[1795893378.667,"1"]},{"metric":{"__name__":"up","instance":"g3-monitor","job":"node"},"value":[1795893378.667,"1"]}]}}
