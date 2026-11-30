@@ -59,8 +59,6 @@ The Grafana dashboard,contains three panels, which are described below:
 | ***ansible/roles/grafana/*** | Data source and dashboard |
 | ***scripts/generate_inventory.py*** | Terraform outputs to Ansible inventory |
 | ***tests/health_check.sh*** | Read-only platform health check |
-| ***tests/incident_test.sh*** | Automated outage simulation with measured timings |
-| ***tests/incident_test_selftest.sh*** | Self-test for the incident script, no lab access needed |
 | ***docs/evidence/*** | Logs and screenshots from deployment and testing |
 
 ## Accessing Grafana and Prometheus
@@ -104,22 +102,6 @@ Terraform is run from Azure Cloud Shell rather than the control node. State file
 ```bash
 ./tests/health_check.sh | tee docs/evidence/health-check-$(date -u +%Y%m%dT%H%M%SZ).txt
 ```
-
-## Incident simulation
-
-***tests/incident_test.sh*** simulates an outage by stopping Node Exporter on ***g3-client***, waiting for the alert to fire, running ***ansible/recovery.yml***, and then waiting for the target to recover and the alert to clear. It finishes by printing a timeline and a short record suitable for the Azure Boards incident item, and the exporter is always restarted before the script exits.
-
-The test causes a real outage, so a test window should be scheduled and the incident work item created beforehand.
-
-```bash
-./tests/incident_test.sh --check     # preflight only, changes nothing
-./tests/incident_test.sh             # asks for confirmation, then runs
-./tests/incident_test.sh --evidence  # also saves output to docs/evidence/
-```
-
-Timings are measured by polling every 5 seconds and are therefore accurate to within about 5 seconds. The script's logic can be checked without touching any VM by running ***./tests/incident_test_selftest.sh***.
-
-To recover manually, run ***ansible-playbook recovery.yml*** from ***ansible/***, or run ***ssh g3-client 'sudo systemctl start prometheus-node-exporter'***.
 
 ## Teardown
 
