@@ -60,7 +60,7 @@
       "gridPos": {"h": 9, "w": 24, "x": 0, "y": 5},
       "targets": [
         {
-          "expr": "100 - (avg by(instance) (rate(node_cpu_seconds_total{mode=\"idle\",job=\"node\"}[5m])) * 100)",
+          "expr": "100 - (avg by(instance) (irate(node_cpu_seconds_total{mode=\"idle\",job=\"node\"}[1m])) * 100) and on(instance) up == 1",
           "legendFormat": "{{instance}}",
           "refId": "A"
         }
