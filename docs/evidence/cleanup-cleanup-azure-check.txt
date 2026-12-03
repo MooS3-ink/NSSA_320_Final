@@ -1,0 +1,463 @@
+UTC start: 2026-12-03T00:38:38Z
+Mode: --check; project group: rg-nssa320-g3; state backend retained: rg-nssa320-g3-tfstate
+Initializing the backend...
+
+Initializing provider plugins...
+- Reusing version 4.81.0 of hashicorp/azurerm from the dependency lock file
+- Using previously-installed hashicorp/azurerm v4.81.0
+
+Terraform has been successfully initialized!
+
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+Success! The configuration is valid.
+
+azurerm_linux_virtual_machine.vm["client"]
+azurerm_linux_virtual_machine.vm["monitor"]
+azurerm_network_interface.vm["client"]
+azurerm_network_interface.vm["monitor"]
+azurerm_network_security_group.project
+azurerm_public_ip.monitor
+azurerm_resource_group.project
+azurerm_subnet.project
+azurerm_subnet_network_security_group_association.project
+azurerm_virtual_network.project
+Azure resources currently in project group (review for unrelated resources):
+Name               ResourceGroup    Location     Type                                     Status
+-----------------  ---------------  -----------  ---------------------------------------  ---------
+g3-vnet            rg-nssa320-g3    denmarkeast  Microsoft.Network/virtualNetworks        Succeeded
+g3-nsg             rg-nssa320-g3    denmarkeast  Microsoft.Network/networkSecurityGroups  Succeeded
+g3-monitor-pip     rg-nssa320-g3    denmarkeast  Microsoft.Network/publicIPAddresses      Succeeded
+g3-monitor-nic     rg-nssa320-g3    denmarkeast  Microsoft.Network/networkInterfaces      Succeeded
+g3-client-nic      rg-nssa320-g3    denmarkeast  Microsoft.Network/networkInterfaces      Succeeded
+g3-monitor         rg-nssa320-g3    denmarkeast  Microsoft.Compute/virtualMachines        Succeeded
+g3-client          rg-nssa320-g3    denmarkeast  Microsoft.Compute/virtualMachines        Succeeded
+g3-monitor-osdisk  RG-NSSA320-G3    denmarkeast  Microsoft.Compute/disks                  Succeeded
+g3-client-osdisk   RG-NSSA320-G3    denmarkeast  Microsoft.Compute/disks                  Succeeded
+Acquiring state lock. This may take a few moments...
+azurerm_resource_group.project: Refreshing state... [id=/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3]
+azurerm_public_ip.monitor: Refreshing state... [id=/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Network/publicIPAddresses/g3-monitor-pip]
+azurerm_network_security_group.project: Refreshing state... [id=/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Network/networkSecurityGroups/g3-nsg]
+azurerm_virtual_network.project: Refreshing state... [id=/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Network/virtualNetworks/g3-vnet]
+azurerm_subnet.project: Refreshing state... [id=/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Network/virtualNetworks/g3-vnet/subnets/g3-subnet]
+azurerm_subnet_network_security_group_association.project: Refreshing state... [id=/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Network/virtualNetworks/g3-vnet/subnets/g3-subnet]
+azurerm_network_interface.vm["client"]: Refreshing state... [id=/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Network/networkInterfaces/g3-client-nic]
+azurerm_network_interface.vm["monitor"]: Refreshing state... [id=/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Network/networkInterfaces/g3-monitor-nic]
+azurerm_linux_virtual_machine.vm["client"]: Refreshing state... [id=/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Compute/virtualMachines/g3-client]
+azurerm_linux_virtual_machine.vm["monitor"]: Refreshing state... [id=/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Compute/virtualMachines/g3-monitor]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # azurerm_linux_virtual_machine.vm["client"] will be destroyed
+  - resource "azurerm_linux_virtual_machine" "vm" {
+      - admin_username                                         = "azureadmin" -> null
+      - allow_extension_operations                             = true -> null
+      - bypass_platform_safety_checks_on_user_schedule_enabled = false -> null
+      - computer_name                                          = "g3-client" -> null
+      - disable_password_authentication                        = true -> null
+      - disk_controller_type                                   = "SCSI" -> null
+      - encryption_at_host_enabled                             = false -> null
+      - extensions_time_budget                                 = "PT1H30M" -> null
+      - id                                                     = "/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Compute/virtualMachines/g3-client" -> null
+      - location                                               = "denmarkeast" -> null
+      - max_bid_price                                          = -1 -> null
+      - name                                                   = "g3-client" -> null
+      - network_interface_ids                                  = [
+          - "/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Network/networkInterfaces/g3-client-nic",
+        ] -> null
+      - os_managed_disk_id                                     = "/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Compute/disks/g3-client-osdisk" -> null
+      - patch_assessment_mode                                  = "ImageDefault" -> null
+      - patch_mode                                             = "ImageDefault" -> null
+      - platform_fault_domain                                  = -1 -> null
+      - priority                                               = "Regular" -> null
+      - private_ip_address                                     = "10.30.1.20" -> null
+      - private_ip_addresses                                   = [
+          - "10.30.1.20",
+        ] -> null
+      - provision_vm_agent                                     = true -> null
+      - public_ip_addresses                                    = [] -> null
+      - resource_group_name                                    = "rg-nssa320-g3" -> null
+      - secure_boot_enabled                                    = false -> null
+      - size                                                   = "Standard_B1ms" -> null
+      - tags                                                   = {
+          - "Group"   = "3"
+          - "Project" = "NSSA320"
+          - "Role"    = "client"
+        } -> null
+      - virtual_machine_id                                     = "890d7aaa-8645-4914-b599-0b3e7dcda3de" -> null
+      - vm_agent_platform_updates_enabled                      = true -> null
+      - vtpm_enabled                                           = false -> null
+        # (14 unchanged attributes hidden)
+
+      - admin_ssh_key {
+          - public_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIDOeAxZGjzU3mNa/yEJPwh+uvWZ0O14iI2kXDQEur6h nssa320-group3" -> null
+          - username   = "azureadmin" -> null
+        }
+
+      - os_disk {
+          - caching                          = "ReadWrite" -> null
+          - disk_size_gb                     = 32 -> null
+          - id                               = "/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Compute/disks/g3-client-osdisk" -> null
+          - name                             = "g3-client-osdisk" -> null
+          - storage_account_type             = "StandardSSD_LRS" -> null
+          - write_accelerator_enabled        = false -> null
+            # (3 unchanged attributes hidden)
+        }
+
+      - source_image_reference {
+          - offer     = "0001-com-ubuntu-server-jammy" -> null
+          - publisher = "Canonical" -> null
+          - sku       = "22_04-lts-gen2" -> null
+          - version   = "latest" -> null
+        }
+    }
+
+  # azurerm_linux_virtual_machine.vm["monitor"] will be destroyed
+  - resource "azurerm_linux_virtual_machine" "vm" {
+      - admin_username                                         = "azureadmin" -> null
+      - allow_extension_operations                             = true -> null
+      - bypass_platform_safety_checks_on_user_schedule_enabled = false -> null
+      - computer_name                                          = "g3-monitor" -> null
+      - disable_password_authentication                        = true -> null
+      - disk_controller_type                                   = "SCSI" -> null
+      - encryption_at_host_enabled                             = false -> null
+      - extensions_time_budget                                 = "PT1H30M" -> null
+      - id                                                     = "/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Compute/virtualMachines/g3-monitor" -> null
+      - location                                               = "denmarkeast" -> null
+      - max_bid_price                                          = -1 -> null
+      - name                                                   = "g3-monitor" -> null
+      - network_interface_ids                                  = [
+          - "/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Network/networkInterfaces/g3-monitor-nic",
+        ] -> null
+      - os_managed_disk_id                                     = "/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Compute/disks/g3-monitor-osdisk" -> null
+      - patch_assessment_mode                                  = "ImageDefault" -> null
+      - patch_mode                                             = "ImageDefault" -> null
+      - platform_fault_domain                                  = -1 -> null
+      - priority                                               = "Regular" -> null
+      - private_ip_address                                     = "10.30.1.10" -> null
+      - private_ip_addresses                                   = [
+          - "10.30.1.10",
+        ] -> null
+      - provision_vm_agent                                     = true -> null
+      - public_ip_address                                      = "9.205.93.105" -> null
+      - public_ip_addresses                                    = [
+          - "9.205.93.105",
+        ] -> null
+      - resource_group_name                                    = "rg-nssa320-g3" -> null
+      - secure_boot_enabled                                    = false -> null
+      - size                                                   = "Standard_B2s" -> null
+      - tags                                                   = {
+          - "Group"   = "3"
+          - "Project" = "NSSA320"
+          - "Role"    = "monitor"
+        } -> null
+      - virtual_machine_id                                     = "e3b726fb-1ddd-4692-9c26-1d72037876f5" -> null
+      - vm_agent_platform_updates_enabled                      = true -> null
+      - vtpm_enabled                                           = false -> null
+        # (13 unchanged attributes hidden)
+
+      - admin_ssh_key {
+          - public_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIDOeAxZGjzU3mNa/yEJPwh+uvWZ0O14iI2kXDQEur6h nssa320-group3" -> null
+          - username   = "azureadmin" -> null
+        }
+
+      - os_disk {
+          - caching                          = "ReadWrite" -> null
+          - disk_size_gb                     = 64 -> null
+          - id                               = "/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Compute/disks/g3-monitor-osdisk" -> null
+          - name                             = "g3-monitor-osdisk" -> null
+          - storage_account_type             = "StandardSSD_LRS" -> null
+          - write_accelerator_enabled        = false -> null
+            # (3 unchanged attributes hidden)
+        }
+
+      - source_image_reference {
+          - offer     = "0001-com-ubuntu-server-jammy" -> null
+          - publisher = "Canonical" -> null
+          - sku       = "22_04-lts-gen2" -> null
+          - version   = "latest" -> null
+        }
+    }
+
+  # azurerm_network_interface.vm["client"] will be destroyed
+  - resource "azurerm_network_interface" "vm" {
+      - accelerated_networking_enabled = false -> null
+      - applied_dns_servers            = [] -> null
+      - dns_servers                    = [] -> null
+      - id                             = "/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Network/networkInterfaces/g3-client-nic" -> null
+      - internal_domain_name_suffix    = "imz3wv05x4ueleudmudkbv24wc.cphx.internal.cloudapp.net" -> null
+      - ip_forwarding_enabled          = false -> null
+      - location                       = "denmarkeast" -> null
+      - mac_address                    = "38-33-C5-FE-09-C0" -> null
+      - name                           = "g3-client-nic" -> null
+      - private_ip_address             = "10.30.1.20" -> null
+      - private_ip_addresses           = [
+          - "10.30.1.20",
+        ] -> null
+      - resource_group_name            = "rg-nssa320-g3" -> null
+      - tags                           = {} -> null
+      - virtual_machine_id             = "/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Compute/virtualMachines/g3-client" -> null
+        # (4 unchanged attributes hidden)
+
+      - ip_configuration {
+          - name                                               = "internal" -> null
+          - primary                                            = true -> null
+          - private_ip_address                                 = "10.30.1.20" -> null
+          - private_ip_address_allocation                      = "Static" -> null
+          - private_ip_address_version                         = "IPv4" -> null
+          - subnet_id                                          = "/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Network/virtualNetworks/g3-vnet/subnets/g3-subnet" -> null
+            # (2 unchanged attributes hidden)
+        }
+    }
+
+  # azurerm_network_interface.vm["monitor"] will be destroyed
+  - resource "azurerm_network_interface" "vm" {
+      - accelerated_networking_enabled = false -> null
+      - applied_dns_servers            = [] -> null
+      - dns_servers                    = [] -> null
+      - id                             = "/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Network/networkInterfaces/g3-monitor-nic" -> null
+      - internal_domain_name_suffix    = "imz3wv05x4ueleudmudkbv24wc.cphx.internal.cloudapp.net" -> null
+      - ip_forwarding_enabled          = false -> null
+      - location                       = "denmarkeast" -> null
+      - mac_address                    = "7C-ED-8D-6A-C5-B8" -> null
+      - name                           = "g3-monitor-nic" -> null
+      - private_ip_address             = "10.30.1.10" -> null
+      - private_ip_addresses           = [
+          - "10.30.1.10",
+        ] -> null
+      - resource_group_name            = "rg-nssa320-g3" -> null
+      - tags                           = {} -> null
+      - virtual_machine_id             = "/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Compute/virtualMachines/g3-monitor" -> null
+        # (4 unchanged attributes hidden)
+
+      - ip_configuration {
+          - name                                               = "internal" -> null
+          - primary                                            = true -> null
+          - private_ip_address                                 = "10.30.1.10" -> null
+          - private_ip_address_allocation                      = "Static" -> null
+          - private_ip_address_version                         = "IPv4" -> null
+          - public_ip_address_id                               = "/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Network/publicIPAddresses/g3-monitor-pip" -> null
+          - subnet_id                                          = "/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Network/virtualNetworks/g3-vnet/subnets/g3-subnet" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # azurerm_network_security_group.project will be destroyed
+  - resource "azurerm_network_security_group" "project" {
+      - id                  = "/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Network/networkSecurityGroups/g3-nsg" -> null
+      - location            = "denmarkeast" -> null
+      - name                = "g3-nsg" -> null
+      - resource_group_name = "rg-nssa320-g3" -> null
+      - security_rule       = [
+          - {
+              - access                                     = "Allow"
+              - destination_address_prefix                 = "10.30.1.10"
+              - destination_address_prefixes               = []
+              - destination_application_security_group_ids = []
+              - destination_port_range                     = "22"
+              - destination_port_ranges                    = []
+              - direction                                  = "Inbound"
+              - name                                       = "Allow-External-SSH"
+              - priority                                   = 100
+              - protocol                                   = "Tcp"
+              - source_address_prefixes                    = [
+                  - "129.21.183.61/32",
+                ]
+              - source_application_security_group_ids      = []
+              - source_port_range                          = "*"
+              - source_port_ranges                         = []
+                # (2 unchanged attributes hidden)
+            },
+          - {
+              - access                                     = "Allow"
+              - destination_address_prefix                 = "10.30.1.10"
+              - destination_address_prefixes               = []
+              - destination_application_security_group_ids = []
+              - destination_port_range                     = "3000"
+              - destination_port_ranges                    = []
+              - direction                                  = "Inbound"
+              - name                                       = "Allow-Grafana"
+              - priority                                   = 110
+              - protocol                                   = "Tcp"
+              - source_address_prefixes                    = [
+                  - "129.21.183.61/32",
+                ]
+              - source_application_security_group_ids      = []
+              - source_port_range                          = "*"
+              - source_port_ranges                         = []
+                # (2 unchanged attributes hidden)
+            },
+          - {
+              - access                                     = "Allow"
+              - destination_address_prefix                 = "10.30.1.20"
+              - destination_address_prefixes               = []
+              - destination_application_security_group_ids = []
+              - destination_port_range                     = "22"
+              - destination_port_ranges                    = []
+              - direction                                  = "Inbound"
+              - name                                       = "Allow-Internal-SSH"
+              - priority                                   = 120
+              - protocol                                   = "Tcp"
+              - source_address_prefix                      = "10.30.1.10"
+              - source_address_prefixes                    = []
+              - source_application_security_group_ids      = []
+              - source_port_range                          = "*"
+              - source_port_ranges                         = []
+                # (1 unchanged attribute hidden)
+            },
+          - {
+              - access                                     = "Allow"
+              - destination_address_prefix                 = "10.30.1.20"
+              - destination_address_prefixes               = []
+              - destination_application_security_group_ids = []
+              - destination_port_range                     = "9100"
+              - destination_port_ranges                    = []
+              - direction                                  = "Inbound"
+              - name                                       = "Allow-Node-Exporter"
+              - priority                                   = 130
+              - protocol                                   = "Tcp"
+              - source_address_prefix                      = "10.30.1.10"
+              - source_address_prefixes                    = []
+              - source_application_security_group_ids      = []
+              - source_port_range                          = "*"
+              - source_port_ranges                         = []
+                # (1 unchanged attribute hidden)
+            },
+          - {
+              - access                                     = "Deny"
+              - destination_address_prefix                 = "*"
+              - destination_address_prefixes               = []
+              - destination_application_security_group_ids = []
+              - destination_port_range                     = "*"
+              - destination_port_ranges                    = []
+              - direction                                  = "Inbound"
+              - name                                       = "Deny-Other-Inbound"
+              - priority                                   = 4000
+              - protocol                                   = "*"
+              - source_address_prefix                      = "*"
+              - source_address_prefixes                    = []
+              - source_application_security_group_ids      = []
+              - source_port_range                          = "*"
+              - source_port_ranges                         = []
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - tags                = {} -> null
+    }
+
+  # azurerm_public_ip.monitor will be destroyed
+  - resource "azurerm_public_ip" "monitor" {
+      - allocation_method       = "Static" -> null
+      - ddos_protection_mode    = "VirtualNetworkInherited" -> null
+      - id                      = "/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Network/publicIPAddresses/g3-monitor-pip" -> null
+      - idle_timeout_in_minutes = 4 -> null
+      - ip_address              = "9.205.93.105" -> null
+      - ip_tags                 = {} -> null
+      - ip_version              = "IPv4" -> null
+      - location                = "denmarkeast" -> null
+      - name                    = "g3-monitor-pip" -> null
+      - resource_group_name     = "rg-nssa320-g3" -> null
+      - sku                     = "Standard" -> null
+      - sku_tier                = "Regional" -> null
+      - tags                    = {} -> null
+      - zones                   = [] -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # azurerm_resource_group.project will be destroyed
+  - resource "azurerm_resource_group" "project" {
+      - id         = "/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3" -> null
+      - location   = "denmarkeast" -> null
+      - name       = "rg-nssa320-g3" -> null
+      - tags       = {
+          - "Group"   = "3"
+          - "Project" = "NSSA320"
+        } -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # azurerm_subnet.project will be destroyed
+  - resource "azurerm_subnet" "project" {
+      - address_prefixes                              = [
+          - "10.30.1.0/24",
+        ] -> null
+      - default_outbound_access_enabled               = true -> null
+      - id                                            = "/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Network/virtualNetworks/g3-vnet/subnets/g3-subnet" -> null
+      - name                                          = "g3-subnet" -> null
+      - private_endpoint_network_policies             = "Disabled" -> null
+      - private_link_service_network_policies_enabled = true -> null
+      - resource_group_name                           = "rg-nssa320-g3" -> null
+      - service_endpoint_policy_ids                   = [] -> null
+      - service_endpoints                             = [] -> null
+      - virtual_network_name                          = "g3-vnet" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # azurerm_subnet_network_security_group_association.project will be destroyed
+  - resource "azurerm_subnet_network_security_group_association" "project" {
+      - id                        = "/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Network/virtualNetworks/g3-vnet/subnets/g3-subnet" -> null
+      - network_security_group_id = "/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Network/networkSecurityGroups/g3-nsg" -> null
+      - subnet_id                 = "/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Network/virtualNetworks/g3-vnet/subnets/g3-subnet" -> null
+    }
+
+  # azurerm_virtual_network.project will be destroyed
+  - resource "azurerm_virtual_network" "project" {
+      - address_space                  = [
+          - "10.30.0.0/16",
+        ] -> null
+      - dns_servers                    = [] -> null
+      - flow_timeout_in_minutes        = 0 -> null
+      - guid                           = "57db3343-bf5f-45a8-9283-6506a0d79eb2" -> null
+      - id                             = "/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Network/virtualNetworks/g3-vnet" -> null
+      - location                       = "denmarkeast" -> null
+      - name                           = "g3-vnet" -> null
+      - private_endpoint_vnet_policies = "Disabled" -> null
+      - resource_group_name            = "rg-nssa320-g3" -> null
+      - subnet                         = [
+          - {
+              - address_prefixes                              = [
+                  - "10.30.1.0/24",
+                ]
+              - default_outbound_access_enabled               = true
+              - delegation                                    = []
+              - id                                            = "/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Network/virtualNetworks/g3-vnet/subnets/g3-subnet"
+              - name                                          = "g3-subnet"
+              - private_endpoint_network_policies             = "Disabled"
+              - private_link_service_network_policies_enabled = true
+              - security_group                                = "/subscriptions/ebca24af-48fc-4b67-970a-f27d28ea7c63/resourceGroups/rg-nssa320-g3/providers/Microsoft.Network/networkSecurityGroups/g3-nsg"
+              - service_endpoint_policy_ids                   = []
+              - service_endpoints                             = []
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - tags                           = {} -> null
+        # (2 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 10 to destroy.
+
+Changes to Outputs:
+  - admin_username      = "azureadmin" -> null
+  - client_private_ip   = "10.30.1.20" -> null
+  - monitor_private_ip  = "10.30.1.10" -> null
+  - monitor_public_ip   = "9.205.93.105" -> null
+  - resource_group_name = "rg-nssa320-g3" -> null
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: /tmp/tmp.HOKFYZvP9y/destroy.tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "/tmp/tmp.HOKFYZvP9y/destroy.tfplan"
+Releasing state lock. This may take a few moments...
+Verified: plan deletes exactly 10 managed resources in the expected state, including the project group.
+CHECK ONLY: no resources deleted. UTC finish: 2026-12-03T00:39:42Z
