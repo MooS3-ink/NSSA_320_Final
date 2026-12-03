@@ -35,6 +35,44 @@ flowchart TD
 
 **Provisioning:** Terraform creates the Azure resources from Cloud Shell, and Ansible, run from the RHEL control node, installs and configures the monitoring software on the VMs.
 
+## Prerequisites and Tool Versions
+
+The project was implemented and validated using the following environment:
+
+| Component | Version / Environment |
+|---|---|
+| Terraform | 1.17.0 |
+| AzureRM provider | 4.81.0 |
+| Ansible | Ansible Core 2.x |
+| Ansible community.general collection | 8.6.0 |
+| Python | Python 3 |
+| Terraform execution environment | Azure Cloud Shell (Bash) |
+| Ansible control node | RHEL 9 |
+| Azure virtual machines | Ubuntu 22.04 LTS |
+| Grafana | 13.3.2 |
+| Prometheus | Ubuntu repository package |
+| Node Exporter | Ubuntu repository package |
+
+### Prerequisites
+
+- Active Azure subscription with permission to create resources.
+- Sufficient regional and VM-family compute quotas.
+- Azure CLI authenticated through Microsoft Entra ID.
+- RHEL or equivalent Linux Ansible control node.
+- Git, Python 3, Ansible, OpenSSH, Bash, curl and jq.
+- SSH connectivity from the control node to Azure.
+- Tailscale or equivalent access to the reused RLES environment.
+
+Verify the installed tool versions before deployment:
+
+```bash
+terraform version
+az version
+ansible --version
+python3 --version
+ansible-galaxy collection list
+```
+
 ### Dashboard panels
 
 The Grafana dashboard,contains three panels, which are described below:
@@ -60,6 +98,87 @@ The Grafana dashboard,contains three panels, which are described below:
 | ***scripts/generate_inventory.py*** | Terraform outputs to Ansible inventory |
 | ***tests/health_check.sh*** | Read-only platform health check |
 | ***docs/evidence/*** | Logs and screenshots from deployment and testing |
+
+## Configuration and Credential Setup
+
+### SSH authentication
+
+Generate a dedicated SSH key pair on the Ansible control node:
+
+```bash
+ssh-keygen -t ed25519 -f ~/.ssh/nssa320_g3
+chmod 600 ~/.ssh/nssa320_g3
+```
+
+Only the public key is supplied to Terraform. The private key must
+remain on the control node and must never be committed to Git.
+
+### Terraform variables
+
+Create a local `terraform/terraform.tfvars` file using the following
+example. Replace all placeholder values before deployment.
+
+```hcl
+subscription_id = "YOUR_AZURE_SUBSCRIPTION_ID"
+location = "denmarkeast"
+
+resource_group_name = "rg-nssa320-g3"
+admin_username = "azureadmin"
+
+ssh_public_key = "YOUR_SSH_PUBLIC_KEY"
+
+allowed_admin_cidrs = ["203.0.113.10/32"]
+
+monitor_vm_size = "Standard_B2s"
+client_vm_size = "Standard_B1ms"
+
+monitor_disk_size = 64
+client_disk_size = 32
+```
+
+The example IP address must be replaced with the authorized public
+outbound IP address of the Ansible control node.
+
+Additional network variables and their defaults are defined in
+`terraform/variables.tf`.
+
+## Terraform Backend Preparation
+
+Terraform uses Azure Blob Storage for remote state management and
+state locking. The backend must exist before Terraform initialization.
+
+The original project backend was removed during final cleanup.
+For a new deployment, create a separate resource group, a Standard LRS
+storage account and a private Blob container.
+
+The storage account must have a globally unique name. Update
+`terraform/backend.tf` to match the new backend.
+
+Configure Microsoft Entra authentication and grant the deployment
+operator the Storage Blob Data Contributor role on the backend
+storage account.
+
+The backend configuration uses:
+
+- A separate resource group.
+- A private Blob container named `tfstate`.
+- A dedicated Terraform state blob.
+- Microsoft Entra ID authentication.
+- Azure Blob leases for state locking.
+
+Do not place storage account access keys or other credentials in
+the backend configuration.
+
+### Credential Protection
+
+- Authenticate Azure CLI using an authorized Microsoft Entra account.
+- Use SSH key authentication rather than VM passwords.
+- Configure Grafana with a unique administrative password.
+- Do not commit credentials, private keys, access tokens,
+  Terraform state, saved plans or populated variable files.
+- Review `ansible/group_vars/all.yml` and update environment-specific
+  network settings before deployment.
+- Store deployment-specific configuration locally.
 
 ## Accessing Grafana and Prometheus
 
@@ -95,6 +214,90 @@ A second run of ***site.yml*** should report ***changed=0***, which confirms tha
 
 Terraform is run from Azure Cloud Shell rather than the control node. State files, saved plans, ***.tfvars*** files, generated inventories and private keys must never be committed, and Terraform applies and Ansible changes should not be run at the same time.
 
+## Ansible Inventory Generation
+
+On the Ansible control node, clone the repository if necessary:
+
+```bash
+git clone https://github.com/MooS3-ink/NSSA_320_Final.git
+cd NSSA_320_Final
+```
+
+Place the exported Terraform JSON file in the repository root
+and generate the inventory:
+
+```bash
+python3 scripts/generate_inventory.py terraform-outputs.json
+```
+
+The script generates:
+
+`ansible/inventory/generated.ini`
+
+The generated inventory contains the monitor and client host groups,
+VM addresses, administrative username, SSH key location and
+ProxyJump configuration.
+
+Configure the following SSH aliases in `~/.ssh/config`.
+Replace the addresses with the actual Terraform outputs.
+
+```sshconfig
+Host g3-monitor
+    HostName MONITOR_PUBLIC_IP
+    User azureadmin
+    IdentityFile ~/.ssh/nssa320_g3
+    IdentitiesOnly yes
+
+Host g3-client
+    HostName CLIENT_PRIVATE_IP
+    User azureadmin
+    IdentityFile ~/.ssh/nssa320_g3
+    IdentitiesOnly yes
+    ProxyJump g3-monitor
+```
+
+Verify SSH connectivity:
+
+```bash
+ssh g3-monitor hostname
+ssh g3-client hostname
+```
+
+The generated inventory and deployment-specific SSH configuration
+must remain local and must not be committed.
+
+## Incident Simulation and Recovery
+
+Run the following commands from the repository root on the
+Ansible control node.
+
+```bash
+./tests/health_check.sh
+
+./tests/incident_test_selftest.sh
+
+./tests/incident_test.sh --check
+
+./tests/incident_test.sh --evidence
+```
+
+The incident test deliberately stops Node Exporter on the client VM,
+waits for the Prometheus alert to fire, executes the Ansible recovery
+playbook and verifies that monitoring resumes.
+
+The expected outcome is:
+
+1. Both monitored hosts are initially UP.
+2. The client becomes DOWN after Node Exporter is stopped.
+3. The NodeExporterDown alert enters the FIRING state.
+4. Ansible restarts Node Exporter.
+5. The client returns to UP and the alert clears.
+
+The test should only be performed during an authorized test window.
+
+Full deployment and validation evidence is available in
+[docs/evidence/](docs/evidence/).
+
 ## Health check
 
 ***tests/health_check.sh*** is read-only. It verifies that the VMs and services are running, that all three Prometheus targets are healthy, and that the alert rule is loaded and not firing, and it exits with an error if any check fails.
@@ -102,21 +305,70 @@ Terraform is run from Azure Cloud Shell rather than the control node. State file
 ```bash
 ./tests/health_check.sh | tee docs/evidence/health-check-$(date -u +%Y%m%dT%H%M%SZ).txt
 ```
+## Infrastructure Cleanup
 
-## Teardown
+Run cleanup from the repository root in Azure Cloud Shell.
 
-***scripts/cleanup.sh*** destroys the Azure resources with Terraform and is run from Azure Cloud Shell. It confirms the Azure subscription, checks that the Terraform state holds exactly the ten expected resources, and builds a destroy plan that must delete only those resources, including the project resource group. Afterward, it confirms that the state is empty, the project group is gone and the remote state backend group is retained, and it saves a timestamped log to ***docs/evidence/***.
+Ensure that all validation and demonstration activities are complete
+and that all required evidence has been preserved.
 
-Teardown is irreversible, so it should be run only after testing has been conducted and all evidence has been collected.
+### Terraform-managed resources
 
 ```bash
-./cleanup.sh --check      # validates the destroy plan, deletes nothing
-./cleanup.sh --execute    # asks for the resource group name, then destroys
+bash scripts/cleanup.sh --check
+bash scripts/cleanup.sh --execute
 ```
 
-Check mode is the default. In execute mode, the operator must type the resource group name to approve the saved plan, and the approved ***terraform.tfvars*** inputs must be present in ***terraform/***.
+The check mode validates the destruction plan without removing
+resources. Execute mode requires explicit confirmation of the
+project resource group.
 
-To destroy manually, run ***terraform destroy*** from ***terraform/*** in the Azure Cloud Shell, which skips the script's safety checks.
+After successful execution, verify the Terraform state and
+project resource group:
+
+```bash
+cd terraform
+terraform state list
+az group exists --name rg-nssa320-g3
+```
+
+Terraform state should be empty and the project resource group
+check should return false.
+
+### Remote state backend
+
+The remote state backend is managed separately from the ten
+Terraform-managed resources.
+
+After confirming that the Terraform state is empty, preserving
+the required evidence and confirming that the backend contains no
+unrelated resources, remove the backend group:
+
+```bash
+az group delete --name rg-nssa320-g3-tfstate --yes
+```
+
+Use the actual backend resource group name if it was changed.
+
+### Final verification
+
+```bash
+az group exists --name rg-nssa320-g3
+az group exists --name rg-nssa320-g3-tfstate
+az resource list -o table
+```
+
+Both resource group checks should return false. No project-owned
+resources should remain.
+
+### Final Project Status
+
+The ten Terraform-managed resources were successfully destroyed
+on December 2, 2026 (December 3 UTC). The remaining remote state
+backend was removed separately on December 3, 2026.
+
+Final Azure CLI verification confirmed that no Azure resources
+remained in the project subscription.
 
 ## Cost estimates
  
