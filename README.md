@@ -120,14 +120,27 @@ To destroy manually, run ***terraform destroy*** from ***terraform/*** in the Az
 
 ## Cost estimates
  
-The platform was deployed in Denmark East using ***Standard_B2s*** (monitor) and ***Standard_B1ms*** (client), but Azure does not publish a public price for these sizes in that region. The estimates below start from the published East US pay-as-you-go Linux rates and apply a 19.8% markup, which is the average difference observed between the Denmark and East US prices of the B-series sizes compared. Costs are shown per hour, with a total for the 80 powered-on hours planned for each VM.
- 
-| Item | East US (per hour) | Denmark East, estimated (per hour) | 80 hours |
-| --- | --- | --- | --- |
-| Monitor compute (***Standard_B2s***) | $0.0416 | $0.0498 | $3.99 |
-| Client compute (***Standard_B1ms***) | $0.0207 | $0.0248 | $1.98 |
-| Two OS disks | | $0.0137 | $1.10 |
-| One public IP | | $0.0068 | $0.55 |
-| Total | | $0.0952 | $7.61 |
- 
-The disk and public IP rates are planning allowances carried over from the proposal and do not include the Denmark markup. Taxes, network egress and storage account usage are not included.
+Due to regional pricing differences and subscription limitations,
+a revised estimate was calculated using available East US reference
+pricing, an estimated 19% regional adjustment for Denmark East,
+and planning allowances for associated resources.
+
+| Item | Basis | Estimated Cost |
+|---|---|---:|
+| Monitor compute (Standard_B2s) | 80 hours × $0.0416 × 1.19 | $3.96 |
+| Client compute (Standard_B1ms) | Planning allowance for 80 hours | $4.86 |
+| Virtual network | No base charge | $0.00 |
+| Standard SSD OS disks | 32 GiB and 64 GiB, four-week allowance | $10.00 |
+| Static public IP | Four-week allocation allowance | $5.00 |
+| Remote state storage and network egress | Planning allowance | $2.00 |
+| **Total** | | **$25.82** |
+
+### Budget Comparison
+
+| Metric | Amount |
+|---|---:|
+| Original proposal estimate | $22.83 |
+| Budget target | $25.00 |
+| Revised estimate | $25.82 |
+| Difference from original estimate | +$2.99 |
+| Difference from budget target | +$0.82 |
